@@ -3,6 +3,7 @@
 #include "resource.h"
 #include <stdio.h>
 #include <windows.h>
+#include <wtypes.h>
 
 
 corel *cdr = NULL;
@@ -123,10 +124,22 @@ STDMETHODIMP ToolsBoxPlugin::raw_StartSession() {
   cdr = m_pApp;
   lycpg = this;
 
-  try {
-    m_pApp->AddPluginCommand(_bstr_t("OpenToolsBox"), _bstr_t("Tools Box"), _bstr_t("打开工具窗口"));
+  auto cmdbars = m_pApp->CommandBars;
 
-    VGCore::ICUIControlPtr ctl = m_pApp->CommandBars->Item[_bstr_t("Standard")]->Controls->AddCustomButton(VGCore::cdrCmdCategoryPlugins, _bstr_t("OpenToolsBox"), 10, VARIANT_FALSE);
+  try { // 尝试获取指定的CommandBar
+      auto pBar = cmdbars->Item[_bstr_t("LYCPG")];
+      pBar->Visible = TRUE;
+  }
+  catch(...)
+  {  // 如果不存在则创建
+    auto pBar = cmdbars->Add(_bstr_t("LYCPG"), VGCore::cuiBarFloating, VARIANT_FALSE);
+    pBar->Visible = TRUE;
+  }
+
+   try {
+    m_pApp->AddPluginCommand(_bstr_t("OpenToolsBox"), _bstr_t("Tools Box"), _bstr_t("蘭雅CPG插件"));
+    
+    VGCore::ICUIControlPtr ctl = m_pApp->CommandBars->Item[_bstr_t("LYCPG")]->Controls->AddCustomButton(VGCore::cdrCmdCategoryPlugins, _bstr_t("OpenToolsBox"), 1, VARIANT_FALSE);
     ctl->SetIcon2(_bstr_t("guid://d2fdc0d9-09f8-4948-944c-4297395c05b7"));
     m_lCookie = m_pApp->AdviseEvents(this);
   } catch (_com_error &e) {

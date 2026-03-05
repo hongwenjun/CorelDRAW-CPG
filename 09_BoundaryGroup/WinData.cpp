@@ -1,4 +1,4 @@
-// WinData.c
+﻿// WinData.c
 #include "WinData.h"
 #include <stdlib.h>
 #include <string.h>
