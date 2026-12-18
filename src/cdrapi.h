@@ -1,7 +1,9 @@
 ﻿#ifndef CDRAPI_H_INCLUDED
 #define CDRAPI_H_INCLUDED
 
+#ifndef _CRT_SECURE_NO_WARNINGS
 #define _CRT_SECURE_NO_WARNINGS
+#endif
 #include <string.h>
 #include <algorithm>
 #include <cstdio>
@@ -25,9 +27,6 @@ using namespace VGCore;
 
 void BeginOpt(corel *cdr);
 void EndOpt(corel *cdr);
-void Active_CorelWindows(HWND hDlg);
-double GetTextValue(HWND hDlg, int IDITEM);
-void PutTextValue(HWND hDlg, int IDITEM, char *buf);
 
 
 #endif // CDRAPI_H_INCLUDED

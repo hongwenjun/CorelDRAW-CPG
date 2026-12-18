@@ -4,6 +4,9 @@
 # CorelDRAW-CPG
 CorelDRAW CPG 扩展开发: CPG(Corel Plug-in Gallery)是 CorelDRAW 的一个扩展机制,可以开发自定义的插件和工具。
 
+## 2026.12.18 更新换用 Dear ImGui Docking 图形库
+- [Dear ImGui Docking](https://github.com/ocornut/imgui/tree/docking)
+
 ## CorelDRAW-CPG C++ 编程傻瓜入门文档.xls [下载](./img/) 
 ![](./img/cpgdoc_01.png) 
 ![](./img/cpgdoc_02.png) 

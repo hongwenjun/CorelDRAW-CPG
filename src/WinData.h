@@ -5,14 +5,14 @@
 #include <stdio.h>
 
 typedef struct {
-    int x;  // x ×ø±ê
-    int y;  // y ×ø±ê
-    int w;  // ¿í¶È
-    int h;  // ¸ß¶È
-    double exp; // Èİ²îÖµ
+    int x;  // x åæ ‡
+    int y;  // y åæ ‡
+    int w;  // å®½åº¦
+    int h;  // é«˜åº¦
+    double exp; // å®¹å·®å€¼
 } WinData;
 
-// º¯ÊıÉùÃ÷
+// å‡½æ•°å£°æ˜
 void saveWinData(const char* filename, const WinData* win);
 WinData loadWinData(const char *filename, WinData win);
 
